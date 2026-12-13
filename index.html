@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f3ede2">
+<title>Losowanie · Święta 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..800,50;1,9..144,300..800,50&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='18' r='11' fill='%239b2c2c'/><rect x='13' y='3' width='6' height='5' rx='1' fill='%231f3b2d'/></svg>">
+</head>
+<body>
+<div class="page">
+
+  <header class="topbar">
+    <span class="mark">Losowanie <i>’26</i></span>
+    <span class="date">Wigilia · 24 grudnia</span>
+  </header>
+
+  <section class="hero">
+    <div class="hero-text">
+      <p class="eyebrow">Rodzinny Mikołaj</p>
+      <h1>Kto komu<br>kupuje <em>prezent</em>.</h1>
+      <p class="lede">Sześć osób, sześć prezentów, zero powtórek. Każdy losuje jedną osobę i nikomu nie mówi kogo. Nawet babci.</p>
+    </div>
+    <figure class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 260 300" class="deer">
+        <!-- poroże -->
+        <g class="ink" fill="none">
+          <path d="M98 70 C88 50 80 38 66 30 M84 48 C74 46 64 48 56 54 M78 40 C76 30 78 20 84 12"/>
+          <path d="M150 70 C160 50 168 38 182 30 M164 48 C174 46 184 48 192 54 M170 40 C172 30 170 20 164 12"/>
+        </g>
+        <!-- uszy -->
+        <path class="ink fill-paper" d="M88 86 C70 80 60 86 56 96 C68 100 80 98 92 94Z"/>
+        <path class="ink fill-paper" d="M160 86 C178 80 188 86 192 96 C180 100 168 98 156 94Z"/>
+        <!-- głowa -->
+        <path class="ink fill-fawn" d="M124 66 C96 66 84 90 86 118 C88 146 100 170 124 172 C148 170 160 146 162 118 C164 90 152 66 124 66Z"/>
+        <path class="fill-cream" d="M124 128 C106 128 100 146 104 158 C110 170 138 170 144 158 C148 146 142 128 124 128Z"/>
+        <!-- okulary (bo budżet trzeba dokładnie sprawdzić) -->
+        <g class="ink" fill="none">
+          <circle cx="108" cy="110" r="11"/><circle cx="140" cy="110" r="11"/><path d="M119 110 h10 M97 108 l-8 -4 M151 108 l8 -4"/>
+        </g>
+        <circle cx="109" cy="111" r="3" fill="#1f3b2d"/><circle cx="141" cy="111" r="3" fill="#1f3b2d"/>
+        <circle class="nose" cx="124" cy="140" r="9"/>
+        <path class="ink" fill="none" d="M116 156 C120 160 128 160 132 156"/>
+        <!-- tabliczka na kiju -->
+        <path class="ink" d="M204 168 L210 296" fill="none"/>
+        <g class="sign">
+          <rect x="154" y="140" width="100" height="62" rx="4" class="ink fill-paper2" transform="rotate(-6 204 171)"/>
+          <text x="204" y="166" transform="rotate(-6 204 171)" class="sign-small">max</text>
+          <text x="204" y="192" transform="rotate(-6 204 171)" class="sign-big">300 zł</text>
+        </g>
+        <!-- tułów -->
+        <path class="ink fill-fawn" d="M104 176 C96 210 88 250 86 296 L164 296 C162 250 154 210 146 176Z"/>
+        <path class="fill-cream" d="M112 210 C108 240 106 270 108 296 L142 296 C144 270 142 240 138 210 C130 204 120 204 112 210Z"/>
+        <!-- łapka trzymająca kij -->
+        <path class="ink fill-fawn" d="M146 214 C164 226 184 236 198 240 C210 242 214 252 206 258 C196 262 186 256 174 250 C160 244 150 236 142 230Z"/>
+        <!-- szalik -->
+        <path class="fill-pine ink" d="M94 168 C112 180 136 180 154 168 L158 182 C136 194 112 194 90 182Z"/>
+        <path class="fill-pine ink" d="M106 186 L100 226 L114 228 L118 190Z"/>
+        <path stroke="#f3ede2" stroke-width="2" d="M102 214 l12 2 M103 220 l11 2"/>
+      </svg>
+      <figcaption>Renifer Zbyszek pilnuje budżetu.</figcaption>
+    </figure>
+  </section>
+
+  <dl class="facts">
+    <div><dt>Budżet</dt><dd>do 300 zł</dd></div>
+    <div><dt>Do Wigilii</dt><dd id="countdown">—</dd></div>
+    <div><dt>Uczestnicy</dt><dd>6 osób</dd></div>
+  </dl>
+
+  <!-- Krok 1: kim jesteś -->
+  <section class="block" id="step-pick">
+    <header class="block-head"><span class="n">01</span><h2>Kim jesteś?</h2></header>
+    <ul class="people" id="people"></ul>
+  </section>
+
+  <!-- Krok 2: kod -->
+  <section class="block hidden" id="step-code">
+    <header class="block-head"><span class="n">02</span><h2 id="code-title">Twój kod</h2></header>
+    <form class="code-form" id="code-form" autocomplete="off">
+      <p class="muted">Wpisz 8-znakowy kod z prywatnej wiadomości od Daniela. Jak masz link, wystarczy w niego kliknąć.</p>
+      <div class="code-row">
+        <input id="code" inputmode="text" autocapitalize="characters" spellcheck="false" maxlength="9" placeholder="XXXX-XXXX" aria-label="Kod">
+        <button class="btn" type="submit" id="code-btn">Odkryj</button>
+      </div>
+      <p class="error" id="code-error" role="alert"></p>
+      <button type="button" class="link" id="back-pick">← to nie ja</button>
+    </form>
+  </section>
+
+  <!-- Krok 3: bilet -->
+  <section class="block hidden" id="step-ticket">
+    <header class="block-head"><span class="n" id="ticket-n">02</span><h2 id="ticket-title">Twój los</h2></header>
+
+    <article class="ticket" id="ticket">
+      <div class="ticket-main">
+        <div class="ticket-row"><span>Los nr <b id="ticket-no">—</b></span><span>Święta 2026</span></div>
+        <p class="ticket-label">Kupujesz prezent dla</p>
+        <div class="scratch" id="scratch">
+          <div class="scratch-under">
+            <span class="mono" id="r-mono"></span>
+            <span class="r-name" id="r-name"></span>
+          </div>
+          <canvas id="scratch-canvas" aria-label="Zdrap, żeby odkryć"></canvas>
+          <span class="scratch-hint" id="scratch-hint">Zdrap palcem lub myszką</span>
+        </div>
+        <div class="r-foot"><p class="r-title" id="r-title">&nbsp;</p><div class="stamp" id="stamp">Wylosowano</div></div>
+      </div>
+      <div class="ticket-stub">
+        <span>Budżet</span><b>300 zł</b>
+        <span>Tajemnica</span><b>do 24.12</b>
+      </div>
+    </article>
+
+    <div class="after" id="after">
+      <div class="idea">
+        <p class="idea-q">Nie masz pomysłu?</p>
+        <p class="idea-a" id="idea-a">Renifer Zbyszek chętnie doradzi.</p>
+        <button class="btn ghost" id="idea-btn">Podpowiedz coś</button>
+      </div>
+      <p class="muted small">Ten wynik się nie zmieni. Możesz tu wrócić w każdej chwili przez swój link.</p>
+      <button type="button" class="link" id="back-start">← wróć na początek</button>
+    </div>
+  </section>
+
+  <section class="rules">
+    <header class="block-head"><span class="n">§</span><h2>Zasady</h2></header>
+    <ol>
+      <li><b>Jedna osoba na głowę.</b> Siebie wylosować się nie da. Sprawdzaliśmy.</li>
+      <li><b>Bez powtórek.</b> Każdy dostanie dokładnie jeden prezent.</li>
+      <li><b>Do 300 zł.</b> Skarpetki za 4,99 zł są legalne, ale będą oceniane.</li>
+      <li><b>Tajemnica do Wigilii.</b> Kto zdradzi, ten zmywa po kolacji.</li>
+      <li><b>Reklamacje</b> przyjmuje wyłącznie Mikołaj, 24.12, po kolacji.</li>
+    </ol>
+  </section>
+
+  <footer class="foot">
+    <span>Zrobione dla rodziny · 2026</span>
+    <span>Wynik jest zaszyfrowany. Kodu nie zna nikt poza Tobą (i Danielem, który go wysyła, ale on obiecał nie patrzeć).</span>
+  </footer>
+</div>
+
+<script src="dane.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
